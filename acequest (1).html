@@ -1,0 +1,3026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AceQuest — Your Daily Study Quest to Ace Every Summative</title>
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-color: #0f172a;
+      --muted-text: #475569;
+      --primary-color: #3b82f6;
+      --accent-color: #10b981;
+      --danger-color: #ef4444;
+      --border-color: #cbd5e1;
+      --pill-bg: #eff6ff;
+      --pill-text: #1e40af;
+      --pill-border: #bfdbfe;
+      --font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body.dark-mode {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-color: #f1f5f9;
+      --muted-text: #94a3b8;
+      --primary-color: #60a5fa;
+      --accent-color: #34d399;
+      --danger-color: #f87171;
+      --border-color: #334155;
+      --pill-bg: #1e3a8a;
+      --pill-text: #dbeafe;
+      --pill-border: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-family);
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.75rem;
+    }
+
+    .setup-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .setup-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .setup-subtitle {
+      margin: 0.25rem 0 0 0;
+      font-size: 0.95rem;
+      color: var(--muted-text);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    .required-star {
+      color: var(--danger-color);
+    }
+
+    .form-select,
+    .form-input {
+      padding: 0.75rem 0.9rem;
+      font-size: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      font-family: inherit;
+    }
+
+    .form-select:focus,
+    .form-input:focus {
+      outline: 2px solid var(--primary-color);
+      border-color: var(--primary-color);
+    }
+
+    .session-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+
+    .session-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .session-pill {
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background-color: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--pill-border);
+    }
+
+    .session-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      font-weight: 700;
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    .timer-pill.urgent {
+      background-color: #fef2f2;
+      color: #b91c1c;
+      border-color: #ef4444;
+      animation: pulseTimer 0.8s infinite alternate;
+    }
+
+    @keyframes pulseTimer {
+      from { transform: scale(1); }
+      to { transform: scale(1.04); }
+    }
+
+    .btn-outline {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    .question-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (min-width: 640px) {
+      .question-card {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+
+    .details-panel {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      min-width: 185px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-label {
+      font-size: 0.78rem;
+      color: var(--muted-text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .multiplier-badge {
+      display: inline-block;
+      margin-top: 0.25rem;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 6px;
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      width: fit-content;
+    }
+
+    .multiplier-inactive {
+      background-color: #e2e8f0;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+
+    .shields-display {
+      font-size: 1.15rem;
+      letter-spacing: 0.1em;
+    }
+
+    .chest-banner {
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .chest-banner.active {
+      display: block;
+    }
+
+    .source-badge {
+      display: inline-block;
+      margin-top: 0.25rem;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 6px;
+      background-color: #e2e8f0;
+      color: #334155;
+      width: fit-content;
+    }
+
+    .question-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .mcq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .mcq-option {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .mcq-option:hover:not(:disabled) {
+      border-color: var(--primary-color);
+    }
+
+    .mcq-option:disabled {
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .choice-selected {
+      border: 2px solid var(--primary-color) !important;
+      background-color: var(--pill-bg) !important;
+      color: var(--pill-text) !important;
+      font-weight: 600;
+    }
+
+    .choice-correct {
+      border: 2px solid #16a34a !important;
+      background-color: #f0fdf4 !important;
+      color: #14532d !important;
+      font-weight: 600;
+    }
+
+    .choice-wrong {
+      border: 2px solid #dc2626 !important;
+      background-color: #fef2f2 !important;
+      color: #7f1d1d !important;
+    }
+
+    body.dark-mode .choice-correct {
+      background-color: #064e3b !important;
+      color: #d1fae5 !important;
+    }
+
+    body.dark-mode .choice-wrong {
+      background-color: #7f1d1d !important;
+      color: #fee2e2 !important;
+    }
+
+    .typed-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .typed-label {
+      font-size: 0.9rem;
+      color: var(--muted-text);
+    }
+
+    .typed-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .typed-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 0.65rem 0.85rem;
+      font-size: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+    }
+
+    .typed-input:disabled {
+      background-color: var(--bg-color);
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn {
+      padding: 0.65rem 1.1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      background-color: var(--primary-color);
+      color: #ffffff;
+    }
+
+    .btn-next {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      align-self: flex-start;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .feedback-box {
+      min-height: 1.5rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      font-size: 0.95rem;
+      color: var(--text-color);
+    }
+
+    .feedback-correct {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+      color: #14532d;
+    }
+
+    .feedback-wrong {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+      color: #7f1d1d;
+    }
+
+    body.dark-mode .feedback-correct {
+      background-color: #064e3b;
+      color: #d1fae5;
+    }
+
+    body.dark-mode .feedback-wrong {
+      background-color: #7f1d1d;
+      color: #fee2e2;
+    }
+
+    /* Settings Button & Modal Styles */
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-row h1 {
+      margin: 0;
+      text-align: left;
+      flex: 1;
+    }
+
+    .settings-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .settings-modal-backdrop.open {
+      display: flex;
+    }
+
+    .settings-modal {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .settings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+    }
+
+    .settings-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background-color: var(--bg-color);
+    }
+
+    .toggle-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .toggle-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .toggle-desc {
+      font-size: 0.82rem;
+      color: var(--muted-text);
+    }
+
+    .toggle-checkbox {
+      width: 1.25rem;
+      height: 1.25rem;
+      accent-color: var(--primary-color);
+      cursor: pointer;
+    }
+
+    .difficulty-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .diff-btn {
+      padding: 0.65rem 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .diff-btn.active {
+      border-color: var(--primary-color);
+      background-color: var(--pill-bg);
+      color: var(--pill-text);
+    }
+
+    .mode-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+
+    /* End-of-Session Summative Report Card */
+    .report-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+    }
+
+    .report-rank-badge {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #78350f;
+      border: 1px solid #f59e0b;
+    }
+
+    .report-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .stat-tile {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .stat-tile-label {
+      font-size: 0.8rem;
+      color: var(--muted-text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-tile-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .missed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .missed-item {
+      background-color: var(--bg-color);
+      border-left: 4px solid var(--danger-color);
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.93rem;
+    }
+
+    .missed-q {
+      font-weight: 700;
+    }
+
+    .missed-meta {
+      font-size: 0.86rem;
+      color: var(--muted-text);
+    }
+
+    /* Full-Screen Hooray Emoji Celebration Overlay */
+    .hooray-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 100;
+    }
+
+    .hooray-emoji {
+      position: absolute;
+      font-size: 2.6rem;
+      user-select: none;
+      animation: floatHooray 1.7s ease-out forwards;
+    }
+
+    @keyframes floatHooray {
+      0% {
+        transform: translateY(20vh) scale(0.4) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-85vh) scale(1.35) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* AI Hint Box & Leaderboard Styles */
+    .hint-box {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      background-color: #fefce8;
+      border: 1px solid #facc15;
+      color: #713f12;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .hint-box.visible {
+      display: block;
+    }
+
+    body.dark-mode .hint-box {
+      background-color: #422006;
+      border-color: #ca8a04;
+      color: #fef08a;
+    }
+
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .leaderboard-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-color);
+      font-size: 0.92rem;
+    }
+
+    .leaderboard-row.is-you {
+      border-color: var(--primary-color);
+      background-color: var(--pill-bg);
+      color: var(--pill-text);
+      font-weight: 700;
+    }
+
+    .sync-status {
+      font-size: 0.78rem;
+      color: var(--muted-text);
+    }
+
+    /* Daily Login Tracker Styles */
+    .daily-streak-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--pill-bg), var(--bg-color));
+      border: 1px solid var(--pill-border);
+      gap: 0.75rem;
+    }
+
+    .daily-week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.4rem;
+    }
+
+    .day-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-color);
+      font-size: 0.78rem;
+      gap: 0.25rem;
+    }
+
+    .day-cell.checked-in {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    body.dark-mode .day-cell.checked-in {
+      background-color: #064e3b;
+      color: #d1fae5;
+    }
+
+    .login-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-height: 185px;
+      overflow-y: auto;
+    }
+
+    .login-history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-color);
+      font-size: 0.86rem;
+    }
+
+    /* Working Space (Text Box + Drawing Canvas) */
+    .workspace-panel {
+      margin-top: 1.25rem;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .workspace-panel.open {
+      display: flex;
+    }
+
+    .workspace-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.65rem;
+    }
+
+    .workspace-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .workspace-grid {
+        grid-template-columns: 1fr 1.25fr;
+      }
+    }
+
+    .workspace-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .workspace-textarea {
+      width: 100%;
+      min-height: 210px;
+      padding: 0.75rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      resize: vertical;
+    }
+
+    .workspace-textarea:focus {
+      outline: 2px solid var(--primary-color);
+      border-color: var(--primary-color);
+    }
+
+    .draw-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .color-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .color-swatch.active {
+      outline: 2px solid var(--primary-color);
+      transform: scale(1.12);
+    }
+
+    .canvas-wrapper {
+      width: 100%;
+      height: 210px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: #ffffff;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .workspace-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="header-row">
+      <div>
+        <h1>⚔️ AceQuest</h1>
+        <p class="setup-subtitle" style="margin: 0.15rem 0 0 0;">Your daily study quest to ace every summative</p>
+      </div>
+      <div class="session-actions">
+        <button type="button" id="open-daily-btn" class="btn-outline" aria-label="Open Daily Login Tracker">📅 Daily Tracker (<span id="header-daily-streak">1</span>d)</button>
+        <button type="button" id="open-leaderboard-btn" class="btn-outline" aria-label="Open Class Leaderboard">🏆 Leaderboard</button>
+        <button type="button" id="open-settings-btn" class="btn-outline" aria-label="Open Settings">⚙️ Settings</button>
+      </div>
+    </div>
+
+    <!-- Daily Login Tracker Modal -->
+    <div class="settings-modal-backdrop" id="daily-modal" role="dialog" aria-modal="true" aria-labelledby="daily-modal-title">
+      <div class="settings-modal">
+        <div class="settings-header">
+          <h2 id="daily-modal-title">📅 Daily Login Tracker</h2>
+          <button type="button" id="close-daily-btn" class="btn-outline" aria-label="Close Daily Tracker">✕</button>
+        </div>
+
+        <div class="daily-streak-banner">
+          <div>
+            <div class="toggle-title" id="daily-student-heading">Student Scholar</div>
+            <div class="toggle-desc" id="daily-total-days">Logged in 1 day total</div>
+          </div>
+          <span class="report-rank-badge" id="daily-streak-badge">🔥 1-Day Streak</span>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Last 7 Days Check-In</span>
+          <div class="daily-week-grid" id="daily-week-grid"></div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Login Check-In Log (Name &amp; Date)</span>
+          <div class="login-history-list" id="login-history-list"></div>
+        </div>
+
+        <button type="button" id="done-daily-btn" class="btn btn-submit">Done</button>
+      </div>
+    </div>
+
+    <!-- Class Leaderboard & Saved Progress Modal -->
+    <div class="settings-modal-backdrop" id="leaderboard-modal" role="dialog" aria-modal="true" aria-labelledby="leaderboard-modal-title">
+      <div class="settings-modal">
+        <div class="settings-header">
+          <h2 id="leaderboard-modal-title">🏆 Class Leaderboard &amp; Saved Progress</h2>
+          <button type="button" id="close-leaderboard-btn" class="btn-outline" aria-label="Close Leaderboard">✕</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="student-name-input">Your Display Name</label>
+          <div class="typed-row">
+            <input type="text" id="student-name-input" class="typed-input" placeholder="Enter your name..." maxlength="24" />
+            <button type="button" id="save-name-btn" class="btn btn-submit">Save</button>
+          </div>
+          <span class="sync-status" id="cloud-sync-status">Connecting to saved progress...</span>
+        </div>
+
+        <div class="leaderboard-list" id="leaderboard-list"></div>
+
+        <button type="button" id="done-leaderboard-btn" class="btn-outline">Close</button>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="settings-modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="settings-modal">
+        <div class="settings-header">
+          <h2 id="settings-modal-title">⚙️ Practice Settings</h2>
+          <button type="button" id="close-settings-btn" class="btn-outline" aria-label="Close Settings">✕</button>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Study Mode</span>
+          <div class="mode-group" role="group" aria-label="Study Mode Selector">
+            <button type="button" class="diff-btn mode-btn active" data-mode="Practice">Relaxed Practice</button>
+            <button type="button" class="diff-btn mode-btn" data-mode="Timed">Timed Exam (30s)</button>
+          </div>
+          <span class="toggle-desc" id="mode-hint">Take your time reading and solving each question with no clock pressure.</span>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Question Difficulty</span>
+          <div class="difficulty-group" role="group" aria-label="Difficulty Selector">
+            <button type="button" class="diff-btn" data-difficulty="Easy">Easy</button>
+            <button type="button" class="diff-btn active" data-difficulty="Medium">Medium</button>
+            <button type="button" class="diff-btn" data-difficulty="Hard">Hard</button>
+          </div>
+          <span class="toggle-desc" id="difficulty-hint">Balanced summative-level questions (Standard +10 base pts).</span>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <span class="toggle-title">Hooray Emoji Celebration 🎉</span>
+            <span class="toggle-desc">Fill the screen with celebration emojis whenever you get a correct answer.</span>
+          </div>
+          <input type="checkbox" id="hooray-toggle" class="toggle-checkbox" checked />
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <span class="toggle-title">Sound Effects 🔊</span>
+            <span class="toggle-desc">Play audio chimes for correct answers, streak shields, and bonus chests.</span>
+          </div>
+          <input type="checkbox" id="sound-toggle" class="toggle-checkbox" checked />
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-info">
+            <span class="toggle-title">Dark Mode Theme 🌙</span>
+            <span class="toggle-desc">Switch to a low-glare dark palette for comfortable studying.</span>
+          </div>
+          <input type="checkbox" id="dark-mode-toggle" class="toggle-checkbox" />
+        </div>
+
+        <button type="button" id="save-settings-btn" class="btn btn-submit">Done</button>
+      </div>
+    </div>
+
+    <!-- Full-screen Celebration Layer -->
+    <div class="hooray-overlay" id="hooray-overlay" aria-hidden="true"></div>
+
+    <!-- Setup Screen: Required Grade & Subject + Optional Focus Topic -->
+    <section class="setup-card" id="setup-screen" aria-label="Study Session Setup">
+      <div>
+        <h2 class="setup-title">Customize Your Summative Practice</h2>
+        <p class="setup-subtitle">Choose your grade and subject so every question matches your curriculum—and never repeats.</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="grade-select">Grade Level <span class="required-star">*</span></label>
+        <select id="grade-select" class="form-select" required>
+          <option value="6" selected>Grade 6</option>
+          <option value="7">Grade 7</option>
+          <option value="8">Grade 8</option>
+          <option value="9">Grade 9</option>
+          <option value="10">Grade 10</option>
+          <option value="11">Grade 11</option>
+          <option value="12">Grade 12</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="subject-select">Subject <span class="required-star">*</span></label>
+        <select id="subject-select" class="form-select" required>
+          <option value="Science" selected>Science</option>
+          <option value="Math">Math</option>
+          <option value="English">English</option>
+          <option value="Social Studies">Social Studies</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="topic-input">Topic I Need Help With (Optional)</label>
+        <input type="text" id="topic-input" class="form-input" placeholder="e.g., Fractions, Photosynthesis, Essay Structure, World War II..." />
+      </div>
+
+      <button type="button" id="start-btn" class="btn btn-submit">Start Practicing</button>
+    </section>
+
+    <!-- Active Game Screen -->
+    <div id="game-screen" style="display: none;">
+      <div class="session-bar">
+        <div class="session-tags">
+          <span class="session-pill" id="active-grade-pill">Grade 6</span>
+          <span class="session-pill" id="active-subject-pill">Science</span>
+          <span class="session-pill" id="active-difficulty-pill">Medium</span>
+          <span class="session-pill" id="active-topic-pill" style="display: none;"></span>
+          <span class="timer-pill" id="timer-pill" style="display: none;">⏱️ 30s</span>
+        </div>
+        <div class="session-actions">
+          <button type="button" id="toggle-workspace-btn" class="btn-outline">📝 Working Space</button>
+          <button type="button" id="finish-report-btn" class="btn-outline">Finish &amp; View Report</button>
+          <button type="button" id="change-topic-btn" class="btn-outline">Change Grade / Topic</button>
+        </div>
+      </div>
+
+      <section class="question-card" aria-label="Study Question">
+        <!-- Left side: Question details -->
+        <aside class="details-panel">
+          <div class="detail-item">
+            <span class="detail-label">Question</span>
+            <span class="detail-value" id="question-number">Question 1</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Level</span>
+            <span class="detail-value" id="question-level">Grade 6 • Science</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Points</span>
+            <span class="detail-value" id="points-display">0 pts</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Streak</span>
+            <span class="detail-value" id="streak-display">0 🔥</span>
+            <span class="multiplier-badge multiplier-inactive" id="multiplier-badge">1x Points</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Streak Shields</span>
+            <span class="detail-value shields-display" id="shields-display">○ ○ (0/2)</span>
+          </div>
+        </aside>
+
+        <!-- Right/main side: Question text and answer controls -->
+        <div class="question-area">
+          <div class="chest-banner" id="chest-banner" role="status" aria-live="polite"></div>
+
+          <p class="question-text" id="question-text">Loading personalized questions...</p>
+
+          <!-- Vertical MCQ options -->
+          <div class="mcq-list" id="mcq-options"></div>
+
+          <!-- Fill-in-the-blank / typed answer input -->
+          <div class="typed-area" id="typed-area">
+            <label class="typed-label" for="typed-input">Type your answer (fill in the blank / full answer):</label>
+            <input type="text" id="typed-input" class="typed-input" placeholder="Type your answer here..." />
+          </div>
+
+          <div class="typed-row">
+            <button type="button" id="submit-btn" class="btn btn-submit">Submit Answer</button>
+            <button type="button" id="hint-btn" class="btn-outline">💡 AI Hint</button>
+            <button type="button" id="next-btn" class="btn btn-next" disabled>Next Question</button>
+          </div>
+
+          <div class="hint-box" id="hint-box" aria-live="polite"></div>
+          <div class="feedback-box" id="feedback-message" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Collapsible Working Space: Scratchpad Text Box + Drawing Canvas -->
+      <section class="workspace-panel" id="workspace-panel" aria-label="Student Working Space">
+        <div class="workspace-header">
+          <h3 class="workspace-title">📝 Student Working Space (Scratchpad &amp; Sketch)</h3>
+          <div class="session-actions">
+            <button type="button" id="clear-notes-btn" class="btn-outline">Clear Notes</button>
+            <button type="button" id="clear-canvas-btn" class="btn-outline">Clear Drawing</button>
+            <button type="button" id="close-workspace-btn" class="btn-outline" aria-label="Close Working Space">✕</button>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="workspace-box">
+            <label class="form-label" for="workspace-notes">Rough Notes / Steps</label>
+            <textarea id="workspace-notes" class="workspace-textarea" placeholder="Write formulas, step-by-step equations, or essay outlines here..."></textarea>
+          </div>
+
+          <div class="workspace-box">
+            <div class="draw-toolbar">
+              <span class="form-label" style="margin-right: 0.35rem;">Sketch Pad:</span>
+              <button type="button" class="color-swatch active" data-color="#0f172a" style="background-color: #0f172a;" aria-label="Black pen"></button>
+              <button type="button" class="color-swatch" data-color="#2563eb" style="background-color: #2563eb;" aria-label="Blue pen"></button>
+              <button type="button" class="color-swatch" data-color="#dc2626" style="background-color: #dc2626;" aria-label="Red pen"></button>
+              <button type="button" class="color-swatch" data-color="#16a34a" style="background-color: #16a34a;" aria-label="Green pen"></button>
+              <button type="button" id="eraser-tool-btn" class="btn-outline" style="padding: 0.25rem 0.6rem; font-size: 0.8rem;">Eraser</button>
+            </div>
+            <div class="canvas-wrapper" id="canvas-wrapper">
+              <canvas id="workspace-canvas" class="workspace-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- End-of-Session Summative Report Card Screen -->
+    <section class="report-card" id="report-screen" style="display: none;" aria-label="Summative Readiness Report">
+      <div class="report-header">
+        <div>
+          <h2 class="setup-title" id="report-title">Summative Readiness Report</h2>
+          <p class="setup-subtitle" id="report-subtitle">Grade 6 • Science</p>
+        </div>
+        <span class="report-rank-badge" id="report-rank">🏅 Summative Challenger</span>
+      </div>
+
+      <div class="report-stats-grid">
+        <div class="stat-tile">
+          <span class="stat-tile-label">Accuracy</span>
+          <span class="stat-tile-value" id="report-accuracy">0%</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">Questions Answered</span>
+          <span class="stat-tile-value" id="report-answered">0 / 0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">Total Points</span>
+          <span class="stat-tile-value" id="report-points">0 pts</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">Best Streak</span>
+          <span class="stat-tile-value" id="report-best-streak">0 🔥</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="form-label" style="margin-bottom: 0.65rem;">Questions to Review Before Your Test</h3>
+        <div class="missed-list" id="report-missed-list"></div>
+      </div>
+
+      <div class="typed-row">
+        <button type="button" id="retry-missed-btn" class="btn btn-submit" style="display: none;">🔁 Retry Missed Questions</button>
+        <button type="button" id="continue-practice-btn" class="btn btn-next">Keep Practicing</button>
+        <button type="button" id="new-session-btn" class="btn-outline">Start New Topic / Grade</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Curated fallback questions organized by subject and grade tier
+    const CURATED_BANK = {
+      Science: [
+        {
+          minGrade: 6, maxGrade: 8, type: "mcq",
+          question: "Which organelle is known as the powerhouse of the cell because it releases usable energy from food?",
+          options: ["Mitochondria", "Ribosome", "Cell Wall", "Vacuole"],
+          answer: "Mitochondria",
+          explanation: "Mitochondria carry out cellular respiration, converting nutrients into energy (ATP) that the cell uses to function. Ribosomes make proteins, the cell wall provides plant structure, and vacuoles store water and waste."
+        },
+        {
+          minGrade: 6, maxGrade: 9, type: "typed",
+          question: "Fill in the blank: The process by which green plants use sunlight, water, and carbon dioxide to make glucose and oxygen is called __________.",
+          answer: "photosynthesis",
+          explanation: "Photosynthesis takes place in plant chloroplasts using chlorophyll to capture light energy and convert carbon dioxide and water into glucose (food) and oxygen."
+        },
+        {
+          minGrade: 6, maxGrade: 8, type: "mcq",
+          question: "Which state of matter has a definite volume but takes the shape of whatever container it is poured into?",
+          options: ["Liquid", "Solid", "Gas", "Plasma"],
+          answer: "Liquid",
+          explanation: "Particles in a liquid stay close together (giving it a fixed volume) but can slide past one another freely (allowing it to take the shape of its container)."
+        },
+        {
+          minGrade: 9, maxGrade: 12, type: "mcq",
+          question: "During which phase of mitosis do sister chromatids separate and move toward opposite poles of the cell?",
+          options: ["Anaphase", "Prophase", "Metaphase", "Telophase"],
+          answer: "Anaphase",
+          explanation: "In anaphase, spindle fibers shorten and pull sister chromatids apart toward opposite poles so each new daughter cell receives an identical set of chromosomes."
+        },
+        {
+          minGrade: 9, maxGrade: 12, type: "typed",
+          question: "Fill in the blank: According to Newton's Second Law of Motion, net force equals mass multiplied by __________.",
+          answer: "acceleration",
+          explanation: "Newton's Second Law is expressed as F = m × a, meaning the acceleration of an object depends on its mass and the net force acting upon it."
+        }
+      ],
+      Math: [
+        {
+          minGrade: 6, maxGrade: 8, type: "mcq",
+          question: "If a rectangle has a length of 8 cm and a width of 5 cm, what is its perimeter?",
+          options: ["26 cm", "40 cm", "13 cm", "16 cm"],
+          answer: "26 cm",
+          explanation: "Perimeter is the total distance around the outside of a shape: 2 × (8 cm + 5 cm) = 26 cm. Multiplying 8 × 5 gives 40 cm², which is the area rather than the perimeter."
+        },
+        {
+          minGrade: 6, maxGrade: 8, type: "typed",
+          question: "Fill in the blank: Simplify the fraction 18/24 to its lowest terms (format as a/b).",
+          answer: "3/4",
+          explanation: "Dividing both the numerator (18) and the denominator (24) by their greatest common factor of 6 gives 3/4."
+        },
+        {
+          minGrade: 7, maxGrade: 10, type: "mcq",
+          question: "Solve for x: 3x + 7 = 22",
+          options: ["5", "15", "7", "29"],
+          answer: "5",
+          explanation: "Subtract 7 from both sides to get 3x = 15, then divide both sides by 3 to find x = 5."
+        },
+        {
+          minGrade: 9, maxGrade: 12, type: "mcq",
+          question: "What is the slope of the line passing through the points (2, 3) and (6, 11)?",
+          options: ["2", "4", "1/2", "8"],
+          answer: "2",
+          explanation: "Slope m = (y₂ - y₁) / (x₂ - x₁) = (11 - 3) / (6 - 2) = 8 / 4 = 2."
+        },
+        {
+          minGrade: 10, maxGrade: 12, type: "typed",
+          question: "Fill in the blank: In a right triangle with legs of length 6 and 8, the length of the hypotenuse is __________.",
+          answer: "10",
+          explanation: "Using the Pythagorean Theorem (a² + b² = c²): 6² + 8² = 36 + 64 = 100, and the square root of 100 is 10."
+        }
+      ],
+      English: [
+        {
+          minGrade: 6, maxGrade: 8, type: "mcq",
+          question: "Which literary device gives human qualities or actions to non-human objects or animals?",
+          options: ["Personification", "Simile", "Alliteration", "Hyperbole"],
+          answer: "Personification",
+          explanation: "Personification attributes human traits to non-human things (e.g., 'The wind whispered through the trees'). Similes compare using 'like' or 'as', alliteration repeats initial consonant sounds, and hyperbole is extreme exaggeration."
+        },
+        {
+          minGrade: 6, maxGrade: 9, type: "typed",
+          question: "Fill in the blank: A word that modifies or describes a noun or pronoun is called an __________.",
+          answer: "adjective",
+          explanation: "Adjectives describe qualities, quantities, or states of being of nouns (such as 'bright', 'three', or 'curious')."
+        },
+        {
+          minGrade: 7, maxGrade: 12, type: "mcq",
+          question: "What is the primary purpose of a thesis statement in an analytical or argumentative essay?",
+          options: [
+            "To state the central claim and main points the essay will prove",
+            "To list every source cited in alphabetical order",
+            "To summarize the personal biography of the author",
+            "To ask a rhetorical question without taking a stance"
+          ],
+          answer: "To state the central claim and main points the essay will prove",
+          explanation: "A strong thesis statement anchors the essay by clearly presenting the writer's main argument and previewing the reasoning that body paragraphs will support."
+        },
+        {
+          minGrade: 9, maxGrade: 12, type: "mcq",
+          question: "Which sentence correctly uses a semicolon?",
+          options: [
+            "The experiment failed twice; however, the third trial succeeded.",
+            "The experiment failed twice; because the temperature dropped.",
+            "We packed beakers; goggles; and lab notebooks.",
+            "Although the lab was closed; we reviewed our notes."
+          ],
+          answer: "The experiment failed twice; however, the third trial succeeded.",
+          explanation: "A semicolon joins two closely related independent clauses, often paired with a conjunctive adverb like 'however' followed by a comma."
+        }
+      ],
+      "Social Studies": [
+        {
+          minGrade: 6, maxGrade: 8, type: "mcq",
+          question: "Why did many early river valley civilizations develop near rivers such as the Nile, Tigris, and Euphrates?",
+          options: [
+            "Seasonal flooding deposited fertile silt ideal for farming and trade",
+            "Rivers completely prevented any contact with neighboring regions",
+            "River water required no irrigation systems for crops",
+            "Mountain glaciers blocked all overland travel"
+          ],
+          answer: "Seasonal flooding deposited fertile silt ideal for farming and trade",
+          explanation: "Annual river floods enriched the soil with nutrient-rich silt, enabling surplus agriculture, population growth, and water-based trade routes."
+        },
+        {
+          minGrade: 6, maxGrade: 9, type: "typed",
+          question: "Fill in the blank: A government ruled directly or indirectly by its citizens through voting is called a __________.",
+          answer: "democracy",
+          explanation: "In a democracy (from the Greek 'demos' meaning people and 'kratos' meaning power), political authority rests with the citizens."
+        },
+        {
+          minGrade: 8, maxGrade: 12, type: "mcq",
+          question: "What is the primary purpose of 'checks and balances' in a constitutional government?",
+          options: [
+            "To prevent any single branch of government from becoming too powerful",
+            "To allow the executive branch to pass laws without legislative approval",
+            "To eliminate local and state governments",
+            "To ensure judges are elected every six months"
+          ],
+          answer: "To prevent any single branch of government from becoming too powerful",
+          explanation: "Checks and balances give each branch (legislative, executive, judicial) constitutional powers to limit the actions of the other branches."
+        },
+        {
+          minGrade: 9, maxGrade: 12, type: "mcq",
+          question: "Which economic factor occurs when the demand for a good exceeds its available supply?",
+          options: ["Scarcity", "Surplus", "Deflation", "Monopoly"],
+          answer: "Scarcity",
+          explanation: "Scarcity arises when limited resources cannot satisfy unlimited human wants, requiring choices about production and allocation."
+        }
+      ]
+    };
+
+    // 1. State (the data the app keeps track of)
+    const state = {
+      grade: "6",
+      subject: "Science",
+      focusTopic: "",
+      difficulty: "Medium",
+      studyMode: "Practice", // "Practice" or "Timed"
+      hoorayEnabled: true,
+      soundEnabled: true,
+      darkMode: false,
+      queue: [],
+      askedPrompts: new Set(),
+      questionNumber: 1,
+      points: 0,
+      streak: 0,
+      bestStreak: 0,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      missedQuestions: [],
+      shields: 0,
+      maxShields: 2,
+      chestMessage: "",
+      questionStartTime: Date.now(),
+      timeRemaining: 30,
+      timerIntervalId: null,
+      isLocked: false,
+      isLoading: false,
+      isFetchingHint: false,
+      currentHint: "",
+      retryMissedQueue: [],
+      studentName: "Student Scholar",
+      userId: "",
+      cloudReady: false,
+      leaderboardEntries: [],
+      loginLogs: [],
+      dailyStreak: 1,
+      selectedOption: null,
+      typedAnswer: "",
+      feedbackStatus: "neutral",
+      feedbackText: "Read the question carefully and choose or type your answer.",
+      proceduralCounter: 0
+    };
+
+    // Format local date as YYYY-MM-DD
+    function getLocalDateKey(dateObj) {
+      const d = dateObj || new Date();
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return year + "-" + month + "-" + day;
+    }
+
+    function formatDisplayDate(dateKey) {
+      const parts = dateKey.split("-");
+      if (parts.length !== 3) return dateKey;
+      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return dt.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function calculateDailyStreak(logs) {
+      if (!Array.isArray(logs) || logs.length === 0) return 1;
+      const dateSet = new Set(logs.map(function (entry) { return entry.date; }));
+      let streakCount = 0;
+      const cursor = new Date();
+      while (dateSet.has(getLocalDateKey(cursor))) {
+        streakCount += 1;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      return Math.max(1, streakCount);
+    }
+
+    // Record today's login with the student's current display name
+    function recordDailyLogin() {
+      const todayKey = getLocalDateKey(new Date());
+      const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const existingIdx = state.loginLogs.findIndex(function (item) { return item.date === todayKey; });
+
+      if (existingIdx >= 0) {
+        state.loginLogs[existingIdx].name = state.studentName;
+        if (!state.loginLogs[existingIdx].time) {
+          state.loginLogs[existingIdx].time = nowTime;
+        }
+      } else {
+        state.loginLogs.unshift({
+          date: todayKey,
+          name: state.studentName,
+          time: nowTime
+        });
+      }
+
+      state.loginLogs.sort(function (a, b) {
+        return b.date.localeCompare(a.date);
+      });
+      state.dailyStreak = calculateDailyStreak(state.loginLogs);
+      renderDailyTracker();
+    }
+
+    function renderDailyTracker() {
+      const headerStreakEl = document.getElementById("header-daily-streak");
+      const headingEl = document.getElementById("daily-student-heading");
+      const totalDaysEl = document.getElementById("daily-total-days");
+      const streakBadgeEl = document.getElementById("daily-streak-badge");
+      const weekGridEl = document.getElementById("daily-week-grid");
+      const historyListEl = document.getElementById("login-history-list");
+
+      if (headerStreakEl) headerStreakEl.textContent = state.dailyStreak;
+      if (headingEl) headingEl.textContent = "👤 " + state.studentName;
+      if (totalDaysEl) {
+        const count = state.loginLogs.length;
+        totalDaysEl.textContent = "Logged in " + count + (count === 1 ? " day total" : " days total");
+      }
+      if (streakBadgeEl) {
+        streakBadgeEl.textContent = "🔥 " + state.dailyStreak + "-Day Streak";
+      }
+
+      if (weekGridEl) {
+        weekGridEl.innerHTML = "";
+        const loggedDates = new Set(state.loginLogs.map(function (item) { return item.date; }));
+        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+        for (let offset = 6; offset >= 0; offset--) {
+          const d = new Date();
+          d.setDate(d.getDate() - offset);
+          const key = getLocalDateKey(d);
+          const isChecked = loggedDates.has(key);
+
+          const cell = document.createElement("div");
+          cell.className = "day-cell" + (isChecked ? " checked-in" : "");
+
+          const dayLabel = document.createElement("span");
+          dayLabel.textContent = dayNames[d.getDay()];
+
+          const iconLabel = document.createElement("span");
+          iconLabel.textContent = isChecked ? "✅" : "○";
+
+          const dateNum = document.createElement("span");
+          dateNum.textContent = String(d.getDate());
+
+          cell.appendChild(dayLabel);
+          cell.appendChild(iconLabel);
+          cell.appendChild(dateNum);
+          weekGridEl.appendChild(cell);
+        }
+      }
+
+      if (historyListEl) {
+        historyListEl.innerHTML = "";
+        state.loginLogs.forEach(function (entry) {
+          const row = document.createElement("div");
+          row.className = "login-history-row";
+
+          const left = document.createElement("span");
+          left.textContent = "✅ " + entry.name;
+
+          const right = document.createElement("span");
+          right.className = "sync-status";
+          right.textContent = formatDisplayDate(entry.date) + (entry.time ? " • " + entry.time : "");
+
+          row.appendChild(left);
+          row.appendChild(right);
+          historyListEl.appendChild(row);
+        });
+      }
+    }
+
+    const DEMO_CLASSMATES = [
+      { id: "peer-maya", name: "Maya (Grade 7)", points: 140, bestStreak: 6, isPeer: true },
+      { id: "peer-liam", name: "Liam (Grade 6)", points: 95, bestStreak: 4, isPeer: true },
+      { id: "peer-zoe", name: "Zoe (Grade 8)", points: 65, bestStreak: 3, isPeer: true }
+    ];
+
+    let db = null;
+    let auth = null;
+    let appId = "default-app-id";
+    let unsubscribeLeaderboard = null;
+    const LOCAL_PROFILE_KEY = "acequest_student_profile_v1";
+
+    function loadLocalFallbackProfile() {
+      try {
+        const raw = localStorage.getItem(LOCAL_PROFILE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (typeof saved.points === "number") state.points = saved.points;
+        if (typeof saved.bestStreak === "number") state.bestStreak = saved.bestStreak;
+        if (saved.studentName) state.studentName = saved.studentName;
+        if (saved.grade) state.grade = String(saved.grade);
+        if (saved.subject) state.subject = saved.subject;
+        if (saved.difficulty) state.difficulty = saved.difficulty;
+        if (typeof saved.hoorayEnabled === "boolean") state.hoorayEnabled = saved.hoorayEnabled;
+        if (typeof saved.soundEnabled === "boolean") state.soundEnabled = saved.soundEnabled;
+        if (typeof saved.darkMode === "boolean") {
+          state.darkMode = saved.darkMode;
+          document.body.classList.toggle("dark-mode", state.darkMode);
+        }
+        if (Array.isArray(saved.loginLogs)) state.loginLogs = saved.loginLogs;
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function saveLocalFallbackProfile() {
+      try {
+        localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify({
+          studentName: state.studentName,
+          points: state.points,
+          bestStreak: state.bestStreak,
+          grade: state.grade,
+          subject: state.subject,
+          difficulty: state.difficulty,
+          hoorayEnabled: state.hoorayEnabled,
+          soundEnabled: state.soundEnabled,
+          darkMode: state.darkMode,
+          loginLogs: state.loginLogs.slice(0, 60)
+        }));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    // Persist student progress & leaderboard score in Firestore (with GitHub Pages browser fallback)
+    async function saveProgressToCloud() {
+      saveLocalFallbackProfile();
+      const statusEl = document.getElementById("cloud-sync-status");
+      if (!state.cloudReady || !db || !state.userId) {
+        if (statusEl) statusEl.textContent = "Saved on this browser (GitHub Pages ready).";
+        return;
+      }
+
+      try {
+        const userDocRef = doc(db, "artifacts", appId, "users", state.userId, "progress", "profile");
+        const publicDocRef = doc(db, "artifacts", appId, "public", "data", "leaderboard", state.userId);
+
+        const profileData = {
+          studentName: state.studentName,
+          points: state.points,
+          bestStreak: state.bestStreak,
+          totalAnswered: state.totalAnswered,
+          totalCorrect: state.totalCorrect,
+          grade: state.grade,
+          subject: state.subject,
+          difficulty: state.difficulty,
+          loginLogs: state.loginLogs.slice(0, 60),
+          dailyStreak: state.dailyStreak,
+          updatedAt: Date.now()
+        };
+
+        await Promise.all([
+          setDoc(userDocRef, profileData, { merge: true }),
+          setDoc(publicDocRef, {
+            id: state.userId,
+            name: state.studentName,
+            points: state.points,
+            bestStreak: state.bestStreak,
+            dailyStreak: state.dailyStreak,
+            grade: state.grade,
+            subject: state.subject,
+            updatedAt: Date.now()
+          }, { merge: true })
+        ]);
+
+        if (statusEl) {
+          statusEl.textContent = "Progress synced to cloud (ID: " + state.userId + ")";
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "Cloud sync paused; local session active.";
+        }
+      }
+    }
+
+    // Initialize Firebase Auth & load/subscribe to saved progress and leaderboard
+    async function initCloudStorage() {
+      loadLocalFallbackProfile();
+      const statusEl = document.getElementById("cloud-sync-status");
+      try {
+        if (typeof __app_id !== "undefined" && __app_id) {
+          appId = __app_id;
+        }
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          if (statusEl) statusEl.textContent = "Saved on this browser (GitHub Pages ready).";
+          recordDailyLogin();
+          render();
+          renderLeaderboard();
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        state.userId = currentUser.uid;
+        state.cloudReady = true;
+
+        const userDocRef = doc(db, "artifacts", appId, "users", state.userId, "progress", "profile");
+        const snap = await getDoc(userDocRef);
+        if (snap.exists()) {
+          const saved = snap.data();
+          if (typeof saved.points === "number") state.points = saved.points;
+          if (typeof saved.bestStreak === "number") state.bestStreak = saved.bestStreak;
+          if (saved.studentName) state.studentName = saved.studentName;
+          if (saved.grade) state.grade = String(saved.grade);
+          if (saved.subject) state.subject = saved.subject;
+          if (saved.difficulty) state.difficulty = saved.difficulty;
+          if (Array.isArray(saved.loginLogs)) state.loginLogs = saved.loginLogs;
+          render();
+        }
+
+        recordDailyLogin();
+
+        const nameInput = document.getElementById("student-name-input");
+        if (nameInput) nameInput.value = state.studentName;
+
+        await saveProgressToCloud();
+
+        const leaderboardCol = collection(db, "artifacts", appId, "public", "data", "leaderboard");
+        if (unsubscribeLeaderboard) unsubscribeLeaderboard();
+        unsubscribeLeaderboard = onSnapshot(
+          leaderboardCol,
+          function (snapshot) {
+            const entries = [];
+            snapshot.forEach(function (docSnap) {
+              const d = docSnap.data();
+              entries.push({
+                id: docSnap.id,
+                name: d.name || "Scholar",
+                points: typeof d.points === "number" ? d.points : 0,
+                bestStreak: typeof d.bestStreak === "number" ? d.bestStreak : 0,
+                isPeer: false
+              });
+            });
+            state.leaderboardEntries = entries;
+            renderLeaderboard();
+          },
+          function () {
+            renderLeaderboard();
+          }
+        );
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "Saved on this browser (GitHub Pages ready).";
+        recordDailyLogin();
+        render();
+        renderLeaderboard();
+      }
+    }
+
+    function renderLeaderboard() {
+      const listEl = document.getElementById("leaderboard-list");
+      if (!listEl) return;
+
+      const combined = DEMO_CLASSMATES.slice();
+      const seenIds = new Set(combined.map(function (c) { return c.id; }));
+
+      state.leaderboardEntries.forEach(function (entry) {
+        if (!seenIds.has(entry.id)) {
+          seenIds.add(entry.id);
+          combined.push(entry);
+        }
+      });
+
+      const currentId = state.userId || "local-player";
+      const existingYouIdx = combined.findIndex(function (item) { return item.id === currentId; });
+      const youEntry = {
+        id: currentId,
+        name: state.studentName + " (You)",
+        points: state.points,
+        bestStreak: Math.max(state.bestStreak, state.streak),
+        isYou: true
+      };
+
+      if (existingYouIdx >= 0) {
+        combined[existingYouIdx] = youEntry;
+      } else {
+        combined.push(youEntry);
+      }
+
+      combined.sort(function (a, b) { return b.points - a.points; });
+
+      listEl.innerHTML = "";
+      combined.forEach(function (player, idx) {
+        const row = document.createElement("div");
+        row.className = "leaderboard-row" + (player.isYou ? " is-you" : "");
+
+        const rankMedal = idx === 0 ? "🥇" : (idx === 1 ? "🥈" : (idx === 2 ? "🥉" : "#" + (idx + 1)));
+        const leftSpan = document.createElement("span");
+        leftSpan.textContent = rankMedal + " " + player.name;
+
+        const rightSpan = document.createElement("span");
+        rightSpan.textContent = player.points + " pts • Best " + player.bestStreak + " 🔥";
+
+        row.appendChild(leftSpan);
+        row.appendChild(rightSpan);
+        listEl.appendChild(row);
+      });
+    }
+
+    // Request a guiding AI Tutor hint without giving away the direct answer
+    async function requestAiHint() {
+      if (state.isLocked || state.isLoading || state.isFetchingHint || state.queue.length === 0) return;
+
+      if (state.currentHint) {
+        state.feedbackText = state.feedbackText;
+        render();
+        return;
+      }
+
+      const currentQ = state.queue[0];
+      state.isFetchingHint = true;
+      state.currentHint = "Thinking of a helpful study hint...";
+      render();
+
+      const apiKey = "";
+      const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey;
+      const prompt =
+        "Give a brief 1-2 sentence study hint for a Grade " + state.grade + " " + state.subject +
+        " student working on this question: \"" + currentQ.question + "\". " +
+        "Do NOT state or reveal the final answer \"" + currentQ.answer + "\". Guide their thinking on which rule, concept, or formula to check.";
+
+      try {
+        const response = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }]
+          })
+        });
+        if (response.ok) {
+          const result = await response.json();
+          const hintText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (hintText && hintText.trim()) {
+            state.currentHint = "💡 Hint: " + hintText.trim();
+            state.isFetchingHint = false;
+            render();
+            return;
+          }
+        }
+      } catch (err) {
+        // Fallback hint below
+      }
+
+      state.currentHint =
+        "💡 Hint: Re-read the key terms in the question and check which " + state.subject +
+        " rule or definition applies before picking your final choice.";
+      state.isFetchingHint = false;
+      render();
+    }
+
+    // Synthesize crisp Web Audio chimes (no external audio URLs needed)
+    let audioCtx = null;
+    function playSoundEffect(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+
+        function playTone(freq, startOffset, duration, waveType, gainVal) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = waveType || "sine";
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(gainVal || 0.12, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration);
+        }
+
+        if (type === "correct") {
+          playTone(523.25, 0, 0.14, "triangle", 0.14);     // C5
+          playTone(659.25, 0.09, 0.22, "triangle", 0.14);  // E5
+        } else if (type === "chest") {
+          playTone(523.25, 0, 0.12, "triangle", 0.15);     // C5
+          playTone(659.25, 0.1, 0.12, "triangle", 0.15);   // E5
+          playTone(783.99, 0.2, 0.14, "triangle", 0.15);   // G5
+          playTone(1046.5, 0.32, 0.3, "triangle", 0.16);   // C6
+        } else if (type === "shield") {
+          playTone(440, 0, 0.15, "sine", 0.14);            // A4
+          playTone(587.33, 0.12, 0.25, "sine", 0.14);      // D5
+        } else if (type === "wrong") {
+          playTone(246.94, 0, 0.18, "sawtooth", 0.09);     // B3
+          playTone(196.0, 0.14, 0.26, "sawtooth", 0.09);   // G3
+        }
+      } catch (e) {
+        // Ignore audio errors if blocked by browser autoplay policy
+      }
+    }
+
+    function stopQuestionTimer() {
+      if (state.timerIntervalId !== null) {
+        clearInterval(state.timerIntervalId);
+        state.timerIntervalId = null;
+      }
+    }
+
+    function startQuestionTimer() {
+      stopQuestionTimer();
+      if (state.studyMode !== "Timed" || state.isLocked || state.isLoading || state.queue.length === 0) {
+        renderTimerDisplay();
+        return;
+      }
+
+      state.timeRemaining = 30;
+      renderTimerDisplay();
+
+      state.timerIntervalId = setInterval(function () {
+        if (state.isLocked || state.isLoading || state.studyMode !== "Timed") {
+          stopQuestionTimer();
+          return;
+        }
+        state.timeRemaining -= 1;
+        renderTimerDisplay();
+
+        if (state.timeRemaining <= 0) {
+          stopQuestionTimer();
+          evaluateAnswer("(Time Expired)", false, true);
+        }
+      }, 1000);
+    }
+
+    function renderTimerDisplay() {
+      const timerPill = document.getElementById("timer-pill");
+      if (!timerPill) return;
+      if (state.studyMode !== "Timed") {
+        timerPill.style.display = "none";
+        timerPill.classList.remove("urgent");
+        return;
+      }
+      timerPill.style.display = "inline-block";
+      timerPill.textContent = "⏱️ " + Math.max(0, state.timeRemaining) + "s";
+      if (state.timeRemaining <= 8 && !state.isLocked) {
+        timerPill.classList.add("urgent");
+      } else {
+        timerPill.classList.remove("urgent");
+      }
+    }
+
+    // Trigger full-screen Hooray emoji burst when enabled
+    function triggerHoorayCelebration() {
+      if (!state.hoorayEnabled) return;
+      const overlay = document.getElementById("hooray-overlay");
+      if (!overlay) return;
+
+      const emojis = ["🎉", "🥳", "🙌", "⭐", "🎊", "🔥", "🏆"];
+      const count = 28;
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement("span");
+        span.className = "hooray-emoji";
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.left = Math.random() * 94 + "vw";
+        span.style.top = (55 + Math.random() * 40) + "vh";
+        span.style.animationDelay = (Math.random() * 0.35) + "s";
+        overlay.appendChild(span);
+
+        setTimeout(function () {
+          if (span.parentNode) {
+            span.parentNode.removeChild(span);
+          }
+        }, 2100);
+      }
+    }
+
+    function decodeHtml(html) {
+      const txt = document.createElement("textarea");
+      txt.innerHTML = html;
+      return txt.value;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalizePromptKey(text) {
+      return text.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    // Add only unseen questions to the queue
+    function enqueueUniqueQuestions(items) {
+      let added = 0;
+      items.forEach(function (q) {
+        if (!q || !q.question || !q.answer) return;
+        const key = normalizePromptKey(q.question);
+        if (!state.askedPrompts.has(key)) {
+          state.askedPrompts.add(key);
+          state.queue.push(q);
+          added += 1;
+        }
+      });
+      return added;
+    }
+
+    // Generate endless procedural questions for any Grade/Subject/Topic so the loop never runs dry
+    function buildProceduralBatch(gradeNum, subject, focusTopic, count) {
+      const generated = [];
+      const cleanTopic = (focusTopic || "").trim();
+      const topicPrefix = cleanTopic ? "Topic: " + cleanTopic + " — " : "";
+      const diffScale = state.difficulty === "Easy" ? 1 : (state.difficulty === "Hard" ? 3 : 2);
+
+      for (let i = 0; i < count; i++) {
+        state.proceduralCounter += 1;
+        const seed = state.proceduralCounter;
+
+        // If the student entered a specific focus topic, build topic-centered application prompts
+        if (cleanTopic) {
+          const topicPrompts = [
+            {
+              type: "mcq",
+              question: topicPrefix + "Grade " + gradeNum + " " + subject + " [#" + seed + "]: Which approach best demonstrates mastery of \"" + cleanTopic + "\" on a summative exam?",
+              options: shuffleArray([
+                "Applying the core principles of " + cleanTopic + " to explain how and why an example works",
+                "Guessing without checking how " + cleanTopic + " connects to " + subject + " evidence",
+                "Ignoring key definitions and units related to " + cleanTopic,
+                "Memorizing a single number without understanding " + cleanTopic
+              ]),
+              answer: "Applying the core principles of " + cleanTopic + " to explain how and why an example works",
+              explanation: "Summative questions on \"" + cleanTopic + "\" test whether you can apply its rules and reasoning to concrete " + subject + " scenarios."
+            },
+            {
+              type: "mcq",
+              question: topicPrefix + "Grade " + gradeNum + " " + subject + " [#" + seed + "]: When solving a multi-step problem involving \"" + cleanTopic + "\", what should you verify first?",
+              options: shuffleArray([
+                "Identify the given information and the exact rule or relationship governing " + cleanTopic,
+                "Skip straight to the final step without checking conditions for " + cleanTopic,
+                "Replace concepts from " + cleanTopic + " with unrelated topics",
+                "Assume all variables in " + cleanTopic + " are always equal to zero"
+              ]),
+              answer: "Identify the given information and the exact rule or relationship governing " + cleanTopic,
+              explanation: "Breaking down the given values and matching them to the core rule of \"" + cleanTopic + "\" prevents common exam errors."
+            },
+            {
+              type: "typed",
+              question: topicPrefix + "Fill in the blank (Grade " + gradeNum + " " + subject + " [#" + seed + "]): Type the exact name of the focus concept you are currently mastering: __________",
+              answer: cleanTopic,
+              explanation: "Keeping \"" + cleanTopic + "\" top of mind helps anchor every definition, formula, and example you review for your " + subject + " summative."
+            }
+          ];
+          generated.push(topicPrompts[seed % topicPrompts.length]);
+          continue;
+        }
+
+        if (subject === "Math") {
+          if (gradeNum <= 7 && diffScale <= 2) {
+            const a = (2 + (seed % 7)) * diffScale;
+            const b = (3 + ((seed * 3) % 9)) * diffScale;
+            const area = a * b;
+            generated.push({
+              type: "mcq",
+              question: "[" + state.difficulty + "] Grade " + gradeNum + " Math [#" + seed + "]: What is the area of a rectangle with length " + a + " units and width " + b + " units?",
+              options: shuffleArray([area + " sq units", (2 * (a + b)) + " sq units", (a + b) + " sq units", (area + a) + " sq units"]),
+              answer: area + " sq units",
+              explanation: "Area of a rectangle = length × width = " + a + " × " + b + " = " + area + " square units."
+            });
+          } else if (gradeNum <= 9 || diffScale === 3) {
+            const m = (2 + (seed % 5)) * diffScale;
+            const x = 2 + ((seed * 2) % 8);
+            const c = (3 + (seed % 9)) * diffScale;
+            const rhs = m * x + c;
+            generated.push({
+              type: "typed",
+              question: "[" + state.difficulty + "] Fill in the blank (Grade " + gradeNum + " Algebra [#" + seed + "]): Solve for x when " + m + "x + " + c + " = " + rhs + ". x = __________",
+              answer: String(x),
+              explanation: "Subtract " + c + " from " + rhs + " to get " + (rhs - c) + ", then divide by " + m + " to get x = " + x + "."
+            });
+          } else {
+            const base = 2 + (seed % 5);
+            const exp1 = 2 + (seed % 4);
+            const exp2 = 3 + ((seed + 1) % 4);
+            const sumExp = exp1 + exp2;
+            generated.push({
+              type: "mcq",
+              question: "[" + state.difficulty + "] Grade " + gradeNum + " Math [#" + seed + "]: Simplify the expression " + base + "^" + exp1 + " × " + base + "^" + exp2 + ".",
+              options: shuffleArray([base + "^" + sumExp, base + "^" + (exp1 * exp2), (base * 2) + "^" + sumExp, base + "^" + (Math.abs(exp2 - exp1) || 1)]),
+              answer: base + "^" + sumExp,
+              explanation: "By the Product of Powers rule, when multiplying terms with the same base, add the exponents: " + exp1 + " + " + exp2 + " = " + sumExp + "."
+            });
+          }
+        } else if (subject === "Science") {
+          const mass = (2 + (seed % 10)) * diffScale;
+          const accel = 3 + ((seed * 2) % 9);
+          const force = mass * accel;
+          generated.push({
+            type: "mcq",
+            question: "[" + state.difficulty + "] Grade " + gradeNum + " Science [#" + seed + "]: A cart with a mass of " + mass + " kg accelerates at " + accel + " m/s². What net force is acting on the cart?",
+            options: shuffleArray([force + " N", (mass + accel) + " N", (force * 2) + " N", Math.max(1, Math.abs(force - mass)) + " N"]),
+            answer: force + " N",
+            explanation: "Using Force = mass × acceleration (F = m × a): " + mass + " kg × " + accel + " m/s² = " + force + " Newtons (N)."
+          });
+        } else if (subject === "English") {
+          const pairs = [
+            { word: "benevolent", syn: "kind and generous", wrong: ["hostile and cruel", "extremely noisy", "easily forgotten"] },
+            { word: "meticulous", syn: "showing great attention to detail", wrong: ["careless and rushed", "loud and disorderly", "uncertain and vague"] },
+            { word: "resilient", syn: "able to recover quickly from difficulties", wrong: ["fragile and easily broken", "unwilling to listen", "completely motionless"] },
+            { word: "ambiguous", syn: "open to more than one interpretation", wrong: ["crystal clear and exact", "impossible to pronounce", "written in verse"] },
+            { word: "concise", syn: "brief and clearly expressed", wrong: ["lengthy and repetitive", "rude and disrespectful", "difficult to translate"] }
+          ];
+          const pick = pairs[seed % pairs.length];
+          generated.push({
+            type: "mcq",
+            question: "Grade " + gradeNum + " English [#" + seed + "]: Which phrase best defines the academic vocabulary word \"" + pick.word + "\"?",
+            options: shuffleArray([pick.syn].concat(pick.wrong)),
+            answer: pick.syn,
+            explanation: "\"" + pick.word.charAt(0).toUpperCase() + pick.word.slice(1) + "\" means " + pick.syn + ". Recognizing precise academic vocabulary strengthens both reading comprehension and essay writing."
+          });
+        } else {
+          const concepts = [
+            { term: "Primary Source", def: "A firsthand account or artifact created during the historical time period being studied", wrong: ["A modern textbook summarizing past events", "An encyclopedia entry written centuries later", "A fictional movie inspired by history"] },
+            { term: "Supply and Demand", def: "The relationship between the availability of a good and consumers' desire to buy it", wrong: ["A law banning international trade", "A system where prices never change", "A tax placed solely on exports"] },
+            { term: "Federalism", def: "A system of government that divides power between a national government and regional/state governments", wrong: ["Rule by a single hereditary monarch", "A government with no written laws", "Complete control of all towns by one city"] },
+            { term: "Latitude", def: "Imaginary horizontal lines measuring distance north or south of the Equator", wrong: ["Vertical lines measuring distance east or west of the Prime Meridian", "The height of a mountain above sea level", "The average annual rainfall of a biome"] }
+          ];
+          const pick = concepts[seed % concepts.length];
+          generated.push({
+            type: "mcq",
+            question: "Grade " + gradeNum + " Social Studies [#" + seed + "]: Which description accurately defines \"" + pick.term + "\"?",
+            options: shuffleArray([pick.def].concat(pick.wrong)),
+            answer: pick.def,
+            explanation: pick.term + " is defined as: " + pick.def + "."
+          });
+        }
+      }
+
+      return generated;
+    }
+
+    // Fetch fresh AI-generated summative questions via Gemini API (with exponential backoff)
+    async function fetchGeminiQuestions(grade, subject, focusTopic) {
+      const apiKey = "";
+      const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=" + apiKey;
+
+      const recentList = Array.from(state.askedPrompts).slice(-12).join(" | ");
+      const topicDirective = focusTopic
+        ? "STRICT TOPIC REQUIREMENT: Every single one of the 5 questions MUST directly test, involve, or apply \"" + focusTopic + "\" within Grade " + grade + " " + subject + ". Do NOT generate general " + subject + " questions outside \"" + focusTopic + "\"."
+        : "Cover core Grade " + grade + " " + subject + " summative curriculum standards.";
+
+      const difficultyDirective =
+        state.difficulty === "Easy"
+          ? "Set difficulty to EASY: focus on foundational recall, clear definitions, and straightforward single-step concepts."
+          : state.difficulty === "Hard"
+          ? "Set difficulty to HARD: focus on multi-step problem solving, deep conceptual analysis, and challenging summative exam application."
+          : "Set difficulty to MEDIUM: balanced summative exam difficulty mixing conceptual understanding and application.";
+
+      const prompt =
+        "Generate 5 brand-new, Grade " + grade + " " + subject + " summative exam practice questions. " +
+        difficultyDirective + " " +
+        topicDirective + " " +
+        "Include 4 multiple-choice questions (type: 'mcq' with 4 distinct options and exact matching 'answer') and 1 fill-in-the-blank question (type: 'typed' with a single clear 1-2 word 'answer'). " +
+        "Each question must include a thorough, student-friendly 'explanation' explaining why the correct answer is right and why common mistakes happen. " +
+        (recentList ? "Do NOT repeat any of these already asked questions: " + recentList : "");
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                type: { type: "STRING" },
+                question: { type: "STRING" },
+                options: { type: "ARRAY", items: { type: "STRING" } },
+                answer: { type: "STRING" },
+                explanation: { type: "STRING" }
+              },
+              required: ["type", "question", "answer", "explanation"]
+            }
+          }
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (response.ok) {
+            const result = await response.json();
+            const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (rawText) {
+              const parsed = JSON.parse(rawText);
+              if (Array.isArray(parsed)) {
+                return parsed.map(function (item) {
+                  const isMcq = item.type === "mcq" && Array.isArray(item.options) && item.options.length >= 2;
+                  return {
+                    type: isMcq ? "mcq" : "typed",
+                    question: item.question,
+                    options: isMcq ? shuffleArray(item.options) : [],
+                    answer: item.answer,
+                    explanation: item.explanation
+                  };
+                });
+              }
+            }
+          }
+        } catch (err) {
+          // Retry with backoff
+        }
+        if (attempt < delays.length) {
+          await new Promise(function (resolve) { setTimeout(resolve, delays[attempt]); });
+        }
+      }
+      return [];
+    }
+
+    // Fetch live Open Trivia DB backup questions when appropriate
+    async function fetchTriviaFallback(subject) {
+      const catMap = { Science: 17, Math: 19, "Social Studies": 23, English: 10 };
+      const catId = catMap[subject] || 17;
+      try {
+        const res = await fetch("https://opentdb.com/api.php?amount=5&category=" + catId + "&type=multiple");
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.results)) {
+            return data.results.map(function (item) {
+              const correct = decodeHtml(item.correct_answer);
+              const incorrect = item.incorrect_answers.map(decodeHtml);
+              return {
+                type: "mcq",
+                question: decodeHtml(item.question),
+                options: shuffleArray([correct].concat(incorrect)),
+                answer: correct,
+                explanation: "The correct answer is \"" + correct + "\". Review why this concept applies to " + subject + " before moving to the next question."
+              };
+            });
+          }
+        }
+      } catch (err) {
+        // Offline fallback handled below
+      }
+      return [];
+    }
+
+    // Ensure the queue always has fresh, non-repeating questions ready
+    async function refillQueueIfNeeded() {
+      if (state.retryMissedQueue.length > 0) {
+        state.retryMissedQueue.forEach(function (item) {
+          state.queue.unshift(item);
+        });
+        state.retryMissedQueue = [];
+        return;
+      }
+
+      if (state.queue.length >= 2) return;
+
+      const gradeNum = parseInt(state.grade, 10) || 6;
+      const cleanTopic = (state.focusTopic || "").trim().toLowerCase();
+
+      // 1. Seed curated grade-matched questions (filter strictly by topic when a focus topic is specified)
+      const subjectPool = CURATED_BANK[state.subject] || [];
+      const gradeMatched = shuffleArray(subjectPool.filter(function (q) {
+        const gradeOk = gradeNum >= q.minGrade && gradeNum <= q.maxGrade;
+        if (!gradeOk) return false;
+        if (!cleanTopic) return true;
+        const haystack = (q.question + " " + q.answer + " " + q.explanation).toLowerCase();
+        return haystack.includes(cleanTopic);
+      }));
+      enqueueUniqueQuestions(gradeMatched);
+
+      // 2. Fetch fresh personalized questions from Gemini API
+      const aiQuestions = await fetchGeminiQuestions(state.grade, state.subject, state.focusTopic);
+      enqueueUniqueQuestions(aiQuestions);
+
+      // 3. If still low (e.g., offline or API throttled), pull live trivia only when no specific topic is requested
+      if (state.queue.length < 2 && !cleanTopic) {
+        const trivia = await fetchTriviaFallback(state.subject);
+        enqueueUniqueQuestions(trivia);
+      }
+
+      if (state.queue.length < 2) {
+        const procedural = buildProceduralBatch(gradeNum, state.subject, state.focusTopic, 4);
+        enqueueUniqueQuestions(procedural);
+      }
+    }
+
+    // Start or restart a customized study session
+    async function startSession() {
+      const gradeVal = document.getElementById("grade-select").value;
+      const subjectVal = document.getElementById("subject-select").value;
+      const topicVal = document.getElementById("topic-input").value.trim();
+
+      if (!gradeVal || !subjectVal) return;
+
+      stopQuestionTimer();
+      state.grade = gradeVal;
+      state.subject = subjectVal;
+      state.focusTopic = topicVal;
+      state.queue = [];
+      state.askedPrompts = new Set();
+      state.questionNumber = 1;
+      state.totalAnswered = 0;
+      state.totalCorrect = 0;
+      state.missedQuestions = [];
+      state.bestStreak = state.streak;
+      state.isLocked = false;
+      state.isLoading = true;
+      state.isFetchingHint = false;
+      state.currentHint = "";
+      state.retryMissedQueue = [];
+      state.selectedOption = null;
+      state.typedAnswer = "";
+      state.chestMessage = "";
+      state.feedbackStatus = "neutral";
+      state.feedbackText = "Generating fresh Grade " + state.grade + " " + state.subject + " questions...";
+
+      document.getElementById("setup-screen").style.display = "none";
+      document.getElementById("report-screen").style.display = "none";
+      document.getElementById("game-screen").style.display = "block";
+      document.getElementById("typed-input").value = "";
+      render();
+
+      await refillQueueIfNeeded();
+      state.isLoading = false;
+      state.feedbackText = "Read the question carefully and choose or type your answer.";
+      state.questionStartTime = Date.now();
+      render();
+      startQuestionTimer();
+    }
+
+    // Start a focused drill on questions missed during the session
+    function startRetryMissedDrill() {
+      if (state.missedQuestions.length === 0) return;
+
+      stopQuestionTimer();
+      const drillQuestions = state.missedQuestions.map(function (m, idx) {
+        return {
+          type: "typed",
+          question: "[Retry Missed #" + (idx + 1) + "] " + m.question,
+          options: [],
+          answer: m.correctAnswer,
+          explanation: m.explanation
+        };
+      });
+
+      state.missedQuestions = [];
+      state.queue = drillQuestions.concat(state.queue);
+      state.isLocked = false;
+      state.isLoading = false;
+      state.isFetchingHint = false;
+      state.currentHint = "";
+      state.selectedOption = null;
+      state.typedAnswer = "";
+      state.chestMessage = "";
+      state.feedbackStatus = "neutral";
+      state.feedbackText = "Retry Drill: Try answering each missed question again to lock in the concept!";
+      document.getElementById("typed-input").value = "";
+
+      document.getElementById("report-screen").style.display = "none";
+      document.getElementById("game-screen").style.display = "block";
+      render();
+      startQuestionTimer();
+    }
+
+    // Evaluate an answer (locks the question immediately whether right or wrong)
+    function evaluateAnswer(submittedValue, isTyped, isTimeout) {
+      if (state.isLocked || state.isLoading || state.queue.length === 0) return;
+
+      stopQuestionTimer();
+      const currentQ = state.queue[0];
+      const normalizedUser = submittedValue.trim().toLowerCase();
+      const normalizedCorrect = currentQ.answer.trim().toLowerCase();
+
+      const isCorrect = !isTimeout && normalizedUser === normalizedCorrect;
+      state.isLocked = true;
+      state.chestMessage = "";
+      state.totalAnswered += 1;
+
+      if (isCorrect) {
+        state.totalCorrect += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) {
+          state.bestStreak = state.streak;
+        }
+        triggerHoorayCelebration();
+
+        const basePoints = state.difficulty === "Hard" ? 15 : (state.difficulty === "Easy" ? 8 : 10);
+        const multiplier = state.streak >= 3 ? 2 : 1;
+        const earnedPoints = basePoints * multiplier;
+        state.points += earnedPoints;
+        state.feedbackStatus = "correct";
+
+        if (state.streak > 0 && state.streak % 3 === 0) {
+          playSoundEffect("chest");
+          if (state.shields < state.maxShields) {
+            state.shields += 1;
+            state.chestMessage =
+              "🎁 BONUS CHEST UNLOCKED! (" + state.streak + "-Streak Milestone) — You earned +1 Streak Shield (" + state.shields + "/" + state.maxShields + ")!";
+          } else {
+            state.points += 10;
+            state.chestMessage =
+              "🎁 BONUS CHEST UNLOCKED! (" + state.streak + "-Streak Milestone) — Shields full (2/2), so you earned +10 Bonus Points!";
+          }
+        } else {
+          playSoundEffect("correct");
+        }
+
+        state.feedbackText =
+          "Correct! (+" + earnedPoints + " pts" + (multiplier === 2 ? " with 2x Streak Multiplier!" : "") +
+          ", Streak: " + state.streak + ") — " + currentQ.explanation;
+        saveProgressToCloud();
+      } else {
+        state.feedbackStatus = "wrong";
+        const yourChoiceLabel = isTimeout
+          ? "ran out of time"
+          : (isTyped ? "answered \"" + submittedValue.trim() + "\"" : "answered " + submittedValue);
+
+        state.missedQuestions.push({
+          question: currentQ.question,
+          yourAnswer: isTimeout ? "Time Expired" : submittedValue.trim(),
+          correctAnswer: currentQ.answer,
+          explanation: currentQ.explanation
+        });
+
+        if (state.shields > 0) {
+          state.shields -= 1;
+          playSoundEffect("shield");
+          state.feedbackText =
+            "Not quite — you " + yourChoiceLabel + ", while the correct answer is \"" + currentQ.answer +
+            "\". 🛡️ STREAK SHIELD ACTIVATED! Your shield blocked the -5 point penalty and saved your " +
+            state.streak + "-streak (" + state.shields + "/" + state.maxShields + " shields left). — " + currentQ.explanation;
+        } else {
+          state.streak = 0;
+          state.points = Math.max(0, state.points - 5);
+          playSoundEffect("wrong");
+          state.feedbackText =
+            "Not quite — you " + yourChoiceLabel + ", while the correct answer is \"" + currentQ.answer +
+            "\". (-5 pts, streak reset to 0) — " + currentQ.explanation;
+        }
+        saveProgressToCloud();
+      }
+
+      render();
+    }
+
+    // Move to the next unseen question and pre-fetch more in the background
+    async function nextQuestion() {
+      if (!state.isLocked || state.isLoading) return;
+
+      if (state.queue.length > 0) {
+        state.queue.shift();
+      }
+      state.questionNumber += 1;
+      state.isLocked = false;
+      state.isFetchingHint = false;
+      state.currentHint = "";
+      state.selectedOption = null;
+      state.typedAnswer = "";
+      state.chestMessage = "";
+      state.feedbackStatus = "neutral";
+      document.getElementById("typed-input").value = "";
+
+      if (state.queue.length === 0) {
+        state.isLoading = true;
+        state.feedbackText = "Loading your next fresh question...";
+        render();
+        await refillQueueIfNeeded();
+        state.isLoading = false;
+      } else {
+        refillQueueIfNeeded();
+      }
+
+      state.feedbackText = "Read the question carefully and choose or type your answer.";
+      state.questionStartTime = Date.now();
+      render();
+      startQuestionTimer();
+    }
+
+    // Build and show the End-of-Session Summative Report Card
+    function showSummativeReport() {
+      stopQuestionTimer();
+      document.getElementById("game-screen").style.display = "none";
+      document.getElementById("setup-screen").style.display = "none";
+      document.getElementById("report-screen").style.display = "flex";
+
+      const accuracy = state.totalAnswered > 0
+        ? Math.round((state.totalCorrect / state.totalAnswered) * 100)
+        : 0;
+
+      let rankLabel = "🌱 Getting Started";
+      if (state.totalAnswered > 0) {
+        if (accuracy >= 90 && state.totalAnswered >= 5) {
+          rankLabel = "🏆 Summative Master";
+        } else if (accuracy >= 75) {
+          rankLabel = "⭐ Exam Ready";
+        } else if (accuracy >= 50) {
+          rankLabel = "📘 Solid Contender";
+        } else {
+          rankLabel = "💪 Keep Building Momentum";
+        }
+      }
+
+      document.getElementById("report-subtitle").textContent =
+        "Grade " + state.grade + " • " + state.subject +
+        (state.focusTopic ? " • Focus: " + state.focusTopic : "") +
+        " (" + state.difficulty + " / " + (state.studyMode === "Timed" ? "Timed Exam" : "Relaxed Practice") + ")";
+      document.getElementById("report-rank").textContent = rankLabel;
+      document.getElementById("report-accuracy").textContent = accuracy + "%";
+      document.getElementById("report-answered").textContent = state.totalCorrect + " / " + state.totalAnswered;
+      document.getElementById("report-points").textContent = state.points + " pts";
+      document.getElementById("report-best-streak").textContent = state.bestStreak + " 🔥";
+
+      const missedListEl = document.getElementById("report-missed-list");
+      missedListEl.innerHTML = "";
+
+      const retryBtn = document.getElementById("retry-missed-btn");
+      if (retryBtn) {
+        retryBtn.style.display = state.missedQuestions.length > 0 ? "inline-block" : "none";
+      }
+
+      if (state.missedQuestions.length === 0) {
+        const emptyMsg = document.createElement("div");
+        emptyMsg.className = "feedback-box feedback-correct";
+        emptyMsg.textContent = state.totalAnswered === 0
+          ? "You haven't answered any questions yet—click Keep Practicing to tackle your first question!"
+          : "Zero missed questions! You nailed every single question in this session.";
+        missedListEl.appendChild(emptyMsg);
+      } else {
+        state.missedQuestions.forEach(function (item, idx) {
+          const card = document.createElement("div");
+          card.className = "missed-item";
+
+          const qEl = document.createElement("div");
+          qEl.className = "missed-q";
+          qEl.textContent = (idx + 1) + ". " + item.question;
+
+          const ansEl = document.createElement("div");
+          ansEl.className = "missed-meta";
+          ansEl.textContent = "Your answer: " + item.yourAnswer + "  |  Correct answer: " + item.correctAnswer;
+
+          const expEl = document.createElement("div");
+          expEl.textContent = item.explanation;
+
+          card.appendChild(qEl);
+          card.appendChild(ansEl);
+          card.appendChild(expEl);
+          missedListEl.appendChild(card);
+        });
+      }
+    }
+
+    // 2. Render (updates the screen whenever state changes)
+    function render() {
+      const gradePill = document.getElementById("active-grade-pill");
+      const subjectPill = document.getElementById("active-subject-pill");
+      const difficultyPill = document.getElementById("active-difficulty-pill");
+      const topicPill = document.getElementById("active-topic-pill");
+      const questionNumberEl = document.getElementById("question-number");
+      const questionLevelEl = document.getElementById("question-level");
+      const pointsEl = document.getElementById("points-display");
+      const streakEl = document.getElementById("streak-display");
+      const multiplierEl = document.getElementById("multiplier-badge");
+      const shieldsEl = document.getElementById("shields-display");
+      const chestBannerEl = document.getElementById("chest-banner");
+      const questionTextEl = document.getElementById("question-text");
+      const mcqContainer = document.getElementById("mcq-options");
+      const typedArea = document.getElementById("typed-area");
+      const typedInput = document.getElementById("typed-input");
+      const submitBtn = document.getElementById("submit-btn");
+      const hintBtn = document.getElementById("hint-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const hintBoxEl = document.getElementById("hint-box");
+      const feedbackEl = document.getElementById("feedback-message");
+
+      gradePill.textContent = "Grade " + state.grade;
+      subjectPill.textContent = state.subject;
+      difficultyPill.textContent = "Difficulty: " + state.difficulty;
+      if (state.focusTopic) {
+        topicPill.style.display = "inline-block";
+        topicPill.textContent = "Topic: " + state.focusTopic;
+      } else {
+        topicPill.style.display = "none";
+      }
+      renderTimerDisplay();
+
+      questionNumberEl.textContent = "Question " + state.questionNumber;
+      questionLevelEl.textContent = "Grade " + state.grade + " • " + state.subject + " (" + state.difficulty + ")";
+      pointsEl.textContent = state.points + " pts";
+      streakEl.textContent = state.streak + " 🔥";
+
+      if (state.streak >= 3) {
+        multiplierEl.textContent = "2x Points Active!";
+        multiplierEl.classList.remove("multiplier-inactive");
+      } else {
+        multiplierEl.textContent = "1x Points (" + (3 - state.streak) + " to 2x)";
+        multiplierEl.classList.add("multiplier-inactive");
+      }
+
+      const filledShields = "🛡️ ".repeat(state.shields);
+      const emptyShields = "○ ".repeat(state.maxShields - state.shields);
+      shieldsEl.textContent = (filledShields + emptyShields).trim() + " (" + state.shields + "/" + state.maxShields + ")";
+
+      if (state.chestMessage) {
+        chestBannerEl.textContent = state.chestMessage;
+        chestBannerEl.classList.add("active");
+      } else {
+        chestBannerEl.textContent = "";
+        chestBannerEl.classList.remove("active");
+      }
+
+      if (state.isLoading || state.queue.length === 0) {
+        questionTextEl.textContent = "Generating fresh Grade " + state.grade + " " + state.subject + " questions...";
+        mcqContainer.innerHTML = "";
+        typedArea.style.display = "none";
+        submitBtn.disabled = true;
+        nextBtn.disabled = true;
+        feedbackEl.textContent = state.feedbackText;
+        feedbackEl.className = "feedback-box";
+        return;
+      }
+
+      const currentQ = state.queue[0];
+      questionTextEl.textContent = currentQ.question;
+
+      mcqContainer.innerHTML = "";
+      if (currentQ.type === "mcq") {
+        typedArea.style.display = "none";
+        currentQ.options.forEach(function (optionText) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mcq-option";
+          btn.textContent = optionText;
+          btn.disabled = state.isLocked;
+
+          if (!state.isLocked && state.selectedOption === optionText) {
+            btn.classList.add("choice-selected");
+          }
+
+          if (state.isLocked) {
+            if (optionText === currentQ.answer) {
+              btn.classList.add("choice-correct");
+            } else if (optionText === state.selectedOption) {
+              btn.classList.add("choice-wrong");
+            }
+          }
+
+          btn.addEventListener("click", function () {
+            if (state.isLocked) return;
+            state.selectedOption = optionText;
+            render();
+          });
+
+          mcqContainer.appendChild(btn);
+        });
+      } else {
+        typedArea.style.display = "flex";
+        typedInput.disabled = state.isLocked;
+      }
+
+      submitBtn.disabled = state.isLocked;
+      if (hintBtn) {
+        hintBtn.disabled = state.isLocked || state.isFetchingHint;
+      }
+      nextBtn.disabled = !state.isLocked;
+
+      if (hintBoxEl) {
+        if (state.currentHint) {
+          hintBoxEl.textContent = state.currentHint;
+          hintBoxEl.classList.add("visible");
+        } else {
+          hintBoxEl.textContent = "";
+          hintBoxEl.classList.remove("visible");
+        }
+      }
+
+      feedbackEl.textContent = state.feedbackText;
+      feedbackEl.className = "feedback-box";
+      if (state.feedbackStatus === "correct") {
+        feedbackEl.classList.add("feedback-correct");
+      } else if (state.feedbackStatus === "wrong") {
+        feedbackEl.classList.add("feedback-wrong");
+      }
+    }
+
+    // 3. Events (user clicks or types)
+    document.getElementById("start-btn").addEventListener("click", startSession);
+    document.getElementById("hint-btn").addEventListener("click", requestAiHint);
+    document.getElementById("retry-missed-btn").addEventListener("click", startRetryMissedDrill);
+
+    // Daily Login Tracker Modal Controls
+    const dailyModal = document.getElementById("daily-modal");
+    document.getElementById("open-daily-btn").addEventListener("click", function () {
+      recordDailyLogin();
+      dailyModal.classList.add("open");
+    });
+
+    function closeDailyModal() {
+      dailyModal.classList.remove("open");
+    }
+
+    document.getElementById("close-daily-btn").addEventListener("click", closeDailyModal);
+    document.getElementById("done-daily-btn").addEventListener("click", closeDailyModal);
+    dailyModal.addEventListener("click", function (event) {
+      if (event.target === dailyModal) {
+        closeDailyModal();
+      }
+    });
+
+    // Leaderboard & Saved Name Controls
+    const leaderboardModal = document.getElementById("leaderboard-modal");
+    document.getElementById("open-leaderboard-btn").addEventListener("click", function () {
+      const nameInput = document.getElementById("student-name-input");
+      if (nameInput) nameInput.value = state.studentName;
+      renderLeaderboard();
+      leaderboardModal.classList.add("open");
+    });
+
+    function closeLeaderboardModal() {
+      leaderboardModal.classList.remove("open");
+    }
+
+    document.getElementById("close-leaderboard-btn").addEventListener("click", closeLeaderboardModal);
+    document.getElementById("done-leaderboard-btn").addEventListener("click", closeLeaderboardModal);
+    leaderboardModal.addEventListener("click", function (event) {
+      if (event.target === leaderboardModal) {
+        closeLeaderboardModal();
+      }
+    });
+
+    document.getElementById("save-name-btn").addEventListener("click", function () {
+      const nameInput = document.getElementById("student-name-input");
+      if (!nameInput) return;
+      const cleaned = nameInput.value.trim();
+      if (cleaned) {
+        state.studentName = cleaned;
+        recordDailyLogin();
+        renderLeaderboard();
+        saveProgressToCloud();
+      }
+    });
+
+    document.getElementById("submit-btn").addEventListener("click", function () {
+      if (state.isLocked || state.isLoading || state.queue.length === 0) return;
+      const currentQ = state.queue[0];
+      if (currentQ.type === "mcq") {
+        if (!state.selectedOption) {
+          state.feedbackText = "Please select an option before submitting your answer.";
+          state.feedbackStatus = "neutral";
+          render();
+          return;
+        }
+        evaluateAnswer(state.selectedOption, false, false);
+      } else {
+        const typedVal = document.getElementById("typed-input").value;
+        if (!typedVal.trim()) {
+          state.feedbackText = "Please type an answer before submitting.";
+          state.feedbackStatus = "neutral";
+          render();
+          return;
+        }
+        evaluateAnswer(typedVal, true, false);
+      }
+    });
+
+    recordDailyLogin();
+    initCloudStorage();
+
+    document.getElementById("typed-input").addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !state.isLocked) {
+        document.getElementById("submit-btn").click();
+      }
+    });
+
+    document.getElementById("next-btn").addEventListener("click", nextQuestion);
+
+    // Session & Report Navigation Controls
+    document.getElementById("finish-report-btn").addEventListener("click", showSummativeReport);
+
+    document.getElementById("change-topic-btn").addEventListener("click", function () {
+      stopQuestionTimer();
+      document.getElementById("game-screen").style.display = "none";
+      document.getElementById("report-screen").style.display = "none";
+      document.getElementById("setup-screen").style.display = "flex";
+    });
+
+    document.getElementById("continue-practice-btn").addEventListener("click", function () {
+      document.getElementById("report-screen").style.display = "none";
+      document.getElementById("game-screen").style.display = "block";
+      render();
+      if (!state.isLocked && !state.isLoading) {
+        startQuestionTimer();
+      }
+    });
+
+    document.getElementById("new-session-btn").addEventListener("click", function () {
+      stopQuestionTimer();
+      document.getElementById("report-screen").style.display = "none";
+      document.getElementById("game-screen").style.display = "none";
+      document.getElementById("setup-screen").style.display = "flex";
+    });
+
+    // Interactive Working Space (Text Scratchpad + Responsive Drawing Canvas)
+    const workspacePanel = document.getElementById("workspace-panel");
+    const workspaceCanvas = document.getElementById("workspace-canvas");
+    const canvasWrapper = document.getElementById("canvas-wrapper");
+    const workspaceCtx = workspaceCanvas ? workspaceCanvas.getContext("2d") : null;
+    let isDrawing = false;
+    let brushColor = "#0f172a";
+    let isEraser = false;
+
+    function resizeWorkspaceCanvas() {
+      if (!workspaceCanvas || !canvasWrapper || !workspaceCtx) return;
+      const rect = canvasWrapper.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      // Preserve existing sketch when resizing
+      const tempCanvas = document.createElement("canvas");
+      tempCanvas.width = workspaceCanvas.width;
+      tempCanvas.height = workspaceCanvas.height;
+      const tempCtx = tempCanvas.getContext("2d");
+      if (tempCanvas.width > 0 && tempCanvas.height > 0) {
+        tempCtx.drawImage(workspaceCanvas, 0, 0);
+      }
+
+      workspaceCanvas.width = Math.floor(rect.width);
+      workspaceCanvas.height = Math.floor(rect.height);
+      workspaceCtx.lineCap = "round";
+      workspaceCtx.lineJoin = "round";
+
+      if (tempCanvas.width > 0 && tempCanvas.height > 0) {
+        workspaceCtx.drawImage(tempCanvas, 0, 0);
+      }
+    }
+
+    function getCanvasCoords(evt) {
+      const rect = workspaceCanvas.getBoundingClientRect();
+      const clientX = evt.touches && evt.touches.length > 0 ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches && evt.touches.length > 0 ? evt.touches[0].clientY : evt.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startStroke(evt) {
+      if (!workspaceCtx) return;
+      isDrawing = true;
+      const pos = getCanvasCoords(evt);
+      workspaceCtx.beginPath();
+      workspaceCtx.moveTo(pos.x, pos.y);
+    }
+
+    function drawStroke(evt) {
+      if (!isDrawing || !workspaceCtx) return;
+      if (evt.cancelable) evt.preventDefault();
+      const pos = getCanvasCoords(evt);
+      workspaceCtx.strokeStyle = isEraser ? "#ffffff" : brushColor;
+      workspaceCtx.lineWidth = isEraser ? 16 : 2.5;
+      workspaceCtx.lineTo(pos.x, pos.y);
+      workspaceCtx.stroke();
+    }
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      if (workspaceCtx) workspaceCtx.closePath();
+    }
+
+    if (workspaceCanvas) {
+      workspaceCanvas.addEventListener("mousedown", startStroke);
+      workspaceCanvas.addEventListener("mousemove", drawStroke);
+      window.addEventListener("mouseup", endStroke);
+
+      workspaceCanvas.addEventListener("touchstart", startStroke, { passive: true });
+      workspaceCanvas.addEventListener("touchmove", drawStroke, { passive: false });
+      workspaceCanvas.addEventListener("touchend", endStroke);
+    }
+
+    window.addEventListener("resize", function () {
+      if (workspacePanel && workspacePanel.classList.contains("open")) {
+        resizeWorkspaceCanvas();
+      }
+    });
+
+    document.getElementById("toggle-workspace-btn").addEventListener("click", function () {
+      workspacePanel.classList.toggle("open");
+      if (workspacePanel.classList.contains("open")) {
+        resizeWorkspaceCanvas();
+      }
+    });
+
+    document.getElementById("close-workspace-btn").addEventListener("click", function () {
+      workspacePanel.classList.remove("open");
+    });
+
+    document.getElementById("clear-notes-btn").addEventListener("click", function () {
+      document.getElementById("workspace-notes").value = "";
+    });
+
+    document.getElementById("clear-canvas-btn").addEventListener("click", function () {
+      if (!workspaceCtx || !workspaceCanvas) return;
+      workspaceCtx.clearRect(0, 0, workspaceCanvas.width, workspaceCanvas.height);
+    });
+
+    const colorSwatches = document.querySelectorAll(".color-swatch");
+    const eraserBtn = document.getElementById("eraser-tool-btn");
+
+    colorSwatches.forEach(function (swatch) {
+      swatch.addEventListener("click", function () {
+        isEraser = false;
+        brushColor = swatch.getAttribute("data-color");
+        colorSwatches.forEach(function (s) { s.classList.remove("active"); });
+        swatch.classList.add("active");
+        eraserBtn.classList.remove("choice-selected");
+      });
+    });
+
+    eraserBtn.addEventListener("click", function () {
+      isEraser = true;
+      colorSwatches.forEach(function (s) { s.classList.remove("active"); });
+      eraserBtn.classList.add("choice-selected");
+    });
+
+    // Settings Modal Controls
+    const settingsModal = document.getElementById("settings-modal");
+    const hoorayToggle = document.getElementById("hooray-toggle");
+    const soundToggle = document.getElementById("sound-toggle");
+    const darkModeToggle = document.getElementById("dark-mode-toggle");
+    const diffButtons = document.querySelectorAll(".diff-btn[data-difficulty]");
+    const modeButtons = document.querySelectorAll(".mode-btn");
+    const difficultyHint = document.getElementById("difficulty-hint");
+    const modeHint = document.getElementById("mode-hint");
+
+    const DIFFICULTY_HINTS = {
+      Easy: "Foundational recall & warm-up questions (+8 base pts).",
+      Medium: "Balanced summative-level questions (Standard +10 base pts).",
+      Hard: "Challenging multi-step & application questions (+15 base pts)."
+    };
+
+    const MODE_HINTS = {
+      Practice: "Take your time reading and solving each question with no clock pressure.",
+      Timed: "Simulate real test pressure with a 30-second countdown per question."
+    };
+
+    function openSettingsModal() {
+      hoorayToggle.checked = state.hoorayEnabled;
+      soundToggle.checked = state.soundEnabled;
+      darkModeToggle.checked = state.darkMode;
+      diffButtons.forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-difficulty") === state.difficulty);
+      });
+      modeButtons.forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-mode") === state.studyMode);
+      });
+      difficultyHint.textContent = DIFFICULTY_HINTS[state.difficulty];
+      modeHint.textContent = MODE_HINTS[state.studyMode];
+      settingsModal.classList.add("open");
+    }
+
+    function closeSettingsModal() {
+      settingsModal.classList.remove("open");
+    }
+
+    document.getElementById("open-settings-btn").addEventListener("click", openSettingsModal);
+    document.getElementById("close-settings-btn").addEventListener("click", closeSettingsModal);
+    document.getElementById("save-settings-btn").addEventListener("click", closeSettingsModal);
+
+    settingsModal.addEventListener("click", function (event) {
+      if (event.target === settingsModal) {
+        closeSettingsModal();
+      }
+    });
+
+    hoorayToggle.addEventListener("change", function () {
+      state.hoorayEnabled = hoorayToggle.checked;
+      saveLocalFallbackProfile();
+    });
+
+    soundToggle.addEventListener("change", function () {
+      state.soundEnabled = soundToggle.checked;
+      saveLocalFallbackProfile();
+      if (state.soundEnabled) {
+        playSoundEffect("correct");
+      }
+    });
+
+    darkModeToggle.addEventListener("change", function () {
+      state.darkMode = darkModeToggle.checked;
+      document.body.classList.toggle("dark-mode", state.darkMode);
+      saveLocalFallbackProfile();
+    });
+
+    modeButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const chosenMode = btn.getAttribute("data-mode");
+        if (state.studyMode === chosenMode) return;
+        state.studyMode = chosenMode;
+        modeButtons.forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        modeHint.textContent = MODE_HINTS[chosenMode];
+
+        if (document.getElementById("game-screen").style.display === "block") {
+          if (state.studyMode === "Timed" && !state.isLocked && !state.isLoading) {
+            startQuestionTimer();
+          } else {
+            stopQuestionTimer();
+            renderTimerDisplay();
+          }
+        }
+      });
+    });
+
+    diffButtons.forEach(function (btn) {
+      btn.addEventListener("click", async function () {
+        const chosenDiff = btn.getAttribute("data-difficulty");
+        if (state.difficulty === chosenDiff) return;
+
+        state.difficulty = chosenDiff;
+        diffButtons.forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        difficultyHint.textContent = DIFFICULTY_HINTS[chosenDiff];
+
+        // Refresh upcoming queued questions to match the newly chosen difficulty
+        if (document.getElementById("game-screen").style.display === "block") {
+          const currentActiveQ = state.queue.length > 0 ? [state.queue[0]] : [];
+          state.queue = currentActiveQ;
+          render();
+          await refillQueueIfNeeded();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
